@@ -137,6 +137,7 @@ function initialize24hReport() {
         `;
         reportTableBody.appendChild(row);
     }
+    updateOverallAnalysis();
 }
 
 function generateReport() {
@@ -176,6 +177,81 @@ function generateReport() {
 
     // Reset session data
     historyData = [];
+    updateOverallAnalysis();
+}
+
+function updateOverallAnalysis() {
+    const rows = reportTableBody.getElementsByTagName('tr');
+    if (rows.length === 0 || rows[0].innerText.includes('No data')) return;
+
+    let totalHealthy = 0;
+    let totalEntries = 0;
+    let sumNeck = 0, sumShoulder = 0, sumBack = 0;
+
+    for (let row of rows) {
+        const cells = row.getElementsByTagName('td');
+        if (cells.length < 5) continue;
+
+        totalEntries++;
+        const neck = parseFloat(cells[1].innerText);
+        const shoulder = parseFloat(cells[2].innerText);
+        const back = parseFloat(cells[3].innerText);
+        const verdict = cells[4].innerText;
+
+        sumNeck += neck;
+        sumShoulder += shoulder;
+        sumBack += back;
+
+        if (verdict.includes('HEALTHY')) totalHealthy++;
+    }
+
+    if (totalEntries === 0) return;
+
+    const score = Math.round((totalHealthy / totalEntries) * 100);
+    const avgNeck = (sumNeck / totalEntries).toFixed(1);
+    const avgShoulder = (sumShoulder / totalEntries).toFixed(1);
+    const avgBack = (sumBack / totalEntries).toFixed(1);
+
+    // Update UI elements
+    const scoreEl = document.getElementById('overallScore');
+    const summaryTextEl = document.getElementById('summaryText');
+    const tipsEl = document.getElementById('improvementTips');
+
+    scoreEl.innerText = score + '%';
+    
+    // Color coding the score
+    if (score >= 80) scoreEl.style.color = 'var(--success)';
+    else if (score >= 50) scoreEl.style.color = 'var(--warning)';
+    else scoreEl.style.color = 'var(--danger)';
+
+    // Dynamic Summary Text
+    let statusText = "";
+    if (score >= 90) statusText = "Excellent! Your posture consistency is outstanding.";
+    else if (score >= 75) statusText = "Good job! You are maintaining healthy habits most of the time.";
+    else if (score >= 50) statusText = "Stable, but needs attention. Try to stay mindful of your alignment.";
+    else statusText = "Warning: Poor posture detected frequently. Immediate correction recommended.";
+    
+    summaryTextEl.innerText = statusText;
+
+    // Generate Dynamic Tips
+    tipsEl.innerHTML = '';
+    const tips = [];
+
+    if (avgNeck > 35) tips.push("Reduce neck strain: Raise your screen to eye level.");
+    if (avgShoulder > 25) tips.push("Shoulder Alignment: Roll your shoulders back and down periodically.");
+    if (avgBack > 40) tips.push("Back Support: Ensure your lower back is supported by your chair.");
+    if (score < 70) tips.push("Take a 5-minute movement break every hour.");
+    
+    if (tips.length === 0) {
+        tips.push("Consistency is key: Keep doing what you're doing!");
+    }
+
+    tips.forEach(tip => {
+        const li = document.createElement('li');
+        li.style.cssText = "display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--text-heading);";
+        li.innerHTML = `<span style="color: var(--accent-blue);">•</span> ${tip}`;
+        tipsEl.appendChild(li);
+    });
 }
 
 // Download Logic
