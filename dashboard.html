@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Posture</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Smart Posture <span style="font-size: 1rem; color: var(--text-dim); font-weight: 400;">Monitoring Dashboard</span></h1>
+            <button class="btn-primary" style="width: auto; padding: 0.8rem 1.5rem;" onclick="window.location.href='index.html'">Logout</button>
+        </header>
+
+        <div class="glass-card" style="max-width: 100%; margin-bottom: 2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.7));">
+            <p style="color: var(--text-dim); text-align: center;">Target Range: 0° - 40° for optimal posture health.</p>
+            <button id="sensorBtn" class="btn-primary" style="max-width: 320px; box-shadow: 0 10px 20px -5px rgba(56, 189, 248, 0.4);">🚀 Start Smart Sensor Monitoring</button>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="glass-card sensor-card">
+                <span class="sensor-name">Neck Angle</span>
+                <div id="neckVal" class="sensor-value">0.00°</div>
+                <div class="status-badge" id="neckStatus">READY</div>
+                <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 10px;">Normal: &lt; 45°</p>
+            </div>
+            <div class="glass-card sensor-card">
+                <span class="sensor-name">Shoulder Angle</span>
+                <div id="shoulderVal" class="sensor-value">0.00°</div>
+                <div class="status-badge" id="shoulderStatus">READY</div>
+                <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 10px;">Normal: &lt; 30°</p>
+            </div>
+            <div class="glass-card sensor-card">
+                <span class="sensor-name">Back Position</span>
+                <div id="backVal" class="sensor-value">0.00°</div>
+                <div class="status-badge" id="backStatus">READY</div>
+                <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 10px;">Normal: &lt; 50°</p>
+            </div>
+            <div class="glass-card sensor-card" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <span class="sensor-name">Analysis Result</span>
+                <div id="overallStatusText" class="sensor-value" style="font-size: 1.8rem; color: var(--accent-blue);">STANDBY</div>
+                <div id="visualResult">
+                    <div style="width: 140px; height: 140px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--glass-border); border-radius: 20px; color: var(--text-dim);">
+                        Waiting...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="report-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="display: flex; align-items: center; gap: 10px; margin-bottom: 0;">
+                    <span style="width: 30px; height: 2px; background: var(--accent-blue); display: inline-block;"></span>
+                    Hourly Analysis Report
+                </h2>
+                <button id="downloadBtn" class="btn-primary btn-secondary" style="width: auto; padding: 0.6rem 1.2rem; font-size: 0.9rem;">📥 Download PDF Report</button>
+            </div>
+            <div class="report-table-container">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Time Range</th>
+                            <th>Avg Neck Angle</th>
+                            <th>Avg Shoulder Align</th>
+                            <th>Avg Back Pos</th>
+                            <th>Verdict</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportTableBody">
+                        <!-- Data will be populated here -->
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: var(--text-dim);">No data generated yet. Click "Start Sensor" to begin monitoring.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
